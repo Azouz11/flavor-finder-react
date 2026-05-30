@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 function Home() {
   return (
     <>
+      {/* Search bar removed, carousel remains */}
       <header id="heroCarousel" className="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
         <div className="carousel-indicators">
           <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" className="active" aria-current="true" aria-label="Slide 1"></button>
@@ -51,7 +52,7 @@ function Home() {
               <span className="category">Healthy</span>
               <h3>Avocado Summer Salad</h3>
               <p>A refreshing mix of greens, citrus, and creamy avocado.</p>
-              <Link to="/recipes" className="btn">View Recipe</Link>
+              <Link to="/recipe/1" className="btn">View Recipe</Link>
             </div>
           </article>
 
@@ -61,7 +62,7 @@ function Home() {
               <span className="category">Italian</span>
               <h3>Classic Margherita Pizza</h3>
               <p>Authentic thin-crust pizza with fresh basil and mozzarella.</p>
-              <Link to="/recipes" className="btn">View Recipe</Link>
+              <Link to="/recipe/2" className="btn">View Recipe</Link>
             </div>
           </article>
 
@@ -71,7 +72,7 @@ function Home() {
               <span className="category">Breakfast</span>
               <h3>Fluffy Honey Pancakes</h3>
               <p>The perfect weekend breakfast topped with organic honey.</p>
-              <Link to="/recipes" className="btn">View Recipe</Link>
+              <Link to="/recipe/3" className="btn">View Recipe</Link>
             </div>
           </article>
         </div>

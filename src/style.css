@@ -3,22 +3,26 @@
     --color-secondary: #e67e22;
     --color-background: #f9f9f9;
     --color-surface: #ffffff;
+    --color-footer: #2d3436;
+    --shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', sans-serif;
 }
 
-body {
-    background-color: var(--color-background);
-    color: var(--color-primary);
-    line-height: 1.6;
+/* Page Wrapper ensures footer sticks to the bottom */
+.page-wrapper {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+}
+
+main {
+    flex: 1;
 }
 
 /* Navbar */
@@ -26,252 +30,77 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 10%;
-    background: var(--color-background);
+    padding: 1rem 5%;
+    background: var(--color-surface);
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 
-.logo {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--color-primary);
+.logo { flex: 1; font-size: 1.5rem; font-weight: bold; }
+.logo span { color: var(--color-secondary); }
+.logo a { text-decoration: none; color: inherit; }
+
+.nav-search-wrapper { 
+    flex: 2; 
+    display: flex; 
+    justify-content: center; 
 }
 
-.logo span {
-    color: var(--color-secondary);
-}
+.nav-links { flex: 1; list-style: none; display: flex; justify-content: flex-end; }
+.nav-links li { margin-left: 20px; }
+.nav-links a { text-decoration: none; color: var(--color-primary); font-weight: 500; }
+.nav-links a:hover, .nav-links .active { color: var(--color-secondary); }
+.nav-links .active { border-bottom: 2px solid var(--color-secondary); }
 
-.logo a {
-    text-decoration: none;
-    color: inherit;
-}
-
-
-.nav-links {
-    list-style: none;
-    display: flex;
-}
-
-.nav-links li {
-    margin-left: 20px;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: var(--color-primary); 
-    font-weight: 500;
-    transition: color 0.3s;
-}
-
-.nav-links a:hover {
-    color: var(--color-secondary); 
-}
-
-/* Hero Carousel */
-.hero-slide {
-    height: 40vh; /* Keeps your original height */
-    background-size: cover;
-    background-position: center;
-}
-
-/* Override Bootstrap's default caption styling to center it perfectly */
-.carousel-caption {
-    bottom: 0;
-    top: 0;
-    left: 10%;
-    right: 10%;
-    padding-bottom: 0;
-    color: white;
-}
-
-.carousel-caption h1 {
-    font-size: 3rem;
-    margin-bottom: 10px;
-    font-weight: bold;
-}
-
-.hero h1 {
-    font-size: 3rem;
-    margin-bottom: 10px;
-}
-
-/* Main Content */
+/* Main Content Containers */
 .container {
     max-width: 1100px;
     margin: 40px auto;
     padding: 0 20px;
 }
 
-.section-title {
-    text-align: center;
-    margin-bottom: 30px;
-    font-size: 2rem;
-}
+.section-title { text-align: center; margin-bottom: 30px; font-size: 2rem; }
+
+/* Hero Carousel */
+.hero-slide { height: 40vh; background-size: cover; background-position: center; }
+.carousel-caption { bottom: 0; top: 0; left: 10%; right: 10%; display: flex; flex-direction: column; justify-content: center; color: white; }
+.carousel-caption h1 { font-size: 3rem; font-weight: bold; }
 
 /* Recipe Grid */
-.recipe-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 30px;
-}
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.recipe-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: transform 0.3s ease; }
+.recipe-card:hover { transform: translateY(-5px); }
+.recipe-image { height: 200px; background-size: cover; background-position: center; }
+.recipe-content { padding: 20px; }
+.category { font-size: 0.8rem; color: var(--color-secondary); text-transform: uppercase; font-weight: bold; letter-spacing: 1px; }
 
-.recipe-card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    transition: transform 0.3s ease;
-}
+.btn { display: inline-block; padding: 10px 20px; background: var(--color-secondary); color: white; text-decoration: none; border-radius: 5px; font-size: 0.9rem; border: none; cursor: pointer; }
 
-.recipe-card:hover {
-    transform: translateY(-5px);
-}
+/* Contact Form */
+.form-container { max-width: 600px; margin: 0 auto; background: var(--color-surface); padding: 30px; border-radius: 12px; box-shadow: var(--shadow); }
+.form-group { margin-bottom: 20px; display: flex; flex-direction: column; }
+.form-group label { margin-bottom: 8px; font-weight: 500; }
+.form-group input, .form-group textarea { padding: 12px; border: 1px solid #ccc; border-radius: 5px; transition: border-color 0.3s; }
+.form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--color-secondary); }
+.btn-block { width: 100%; }
 
-.recipe-image {
-    height: 200px;
-    background-size: cover;
-    background-position: center;
-}
+/* About Grid & Responsiveness */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.about-image { height: 350px; background-size: cover; background-position: center; border-radius: 12px; box-shadow: var(--shadow); }
 
-.recipe-content {
-    padding: 20px;
-}
-
-.category {
-    font-size: 0.8rem;
-    color: var(--color-secondary); /* Changed from #e67e22 */
-    text-transform: uppercase;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.recipe-content h3 {
-    margin: 10px 0;
-}
-
-.recipe-content p {
-    font-size: 0.9rem;
-    color: #666;
-    margin-bottom: 20px;
-}
-
-.btn {
-    display: inline-block;
-    padding: 10px 20px;
-    background: var(--color-secondary); /* Changed from #e67e22 */
-    color: white; /* You could also make a --color-surface variable for white text */
-    text-decoration: none;
-    border-radius: 5px;
-    font-size: 0.9rem;
-}
-
-/* Contact Form Styles */
-.form-container {
-    max-width: 600px;
-    margin: 0 auto;
-    background: var(--color-surface, #ffffff);
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-}
-
-.form-group {
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column; /* Stacks label exactly above the input */
-}
-
-.form-group label {
-    margin-bottom: 8px;
-    font-weight: 500;
-    color: var(--color-primary);
-}
-
-.form-group input,
-.form-group textarea {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-family: inherit;
-    font-size: 1rem;
-    transition: border-color 0.3s;
-}
-
-/* Adds a nice focus state using your brand color */
-.form-group input:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: var(--color-secondary);
-}
-
-.btn-block {
-    width: 100%; /* Makes the submit button span the full width of the form */
-    cursor: pointer;
-    border: none;
-}
-/* About Page Specifics */
-.about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: center;
-    margin-bottom: 60px;
-}
-
-.about-image {
-    height: 350px;
-    background-size: cover;
-    background-position: center;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-}
-
-/* Mobile Responsiveness for the About Grid */
 @media (max-width: 768px) {
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .about-image {
-        height: 250px;
-        order: -1; /* Moves the image above the text on mobile phones */
-    }
+    .navbar { flex-direction: column; gap: 15px; }
+    .nav-links { justify-content: center; }
+    .nav-search-wrapper { width: 100%; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-image { order: -1; height: 250px; }
 }
 
-.mission-section {
-    margin-top: 40px;
-}
-main {
-    flex-grow: 1;
-}
-/* Mobile Navigation Restructure */
-@media (max-width: 768px) {
-    .navbar {
-        flex-direction: column; /* Stacks the logo above the links */
-        padding: 1rem 5%;
-    }
-
-    .nav-links {
-        margin-top: 15px;
-        flex-wrap: wrap; /* Allows links to drop to a new line if needed */
-        justify-content: center;
-        width: 100%;
-        padding: 0;
-    }
-
-    .nav-links li {
-        margin: 5px 10px; /* Replaces your large 20px left-margin with a balanced, smaller gap */
-    }
-}
-/* Footer */
 footer {
     text-align: center;
     padding: 40px 0;
-    background: #2d3436;
+    background: var(--color-footer);
     color: white;
-    margin-top: 50px;
 }
-
