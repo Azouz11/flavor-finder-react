@@ -8,7 +8,6 @@ import ErrorBoundary from './ErrorBoundary';
 import SearchBar from './components/SearchBar';
 
 function App() {
-  // Master list of all recipes used by the global SearchBar
   const recipeList = [
     { id: 1, title: 'Avocado Summer Salad' },
     { id: 2, title: 'Classic Margherita Pizza' },

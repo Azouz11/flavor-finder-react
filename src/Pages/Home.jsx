@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 function Home() {
   return (
     <>
-      {/* Search bar removed, carousel remains */}
       <header id="heroCarousel" className="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
         <div className="carousel-indicators">
           <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" className="active" aria-current="true" aria-label="Slide 1"></button>

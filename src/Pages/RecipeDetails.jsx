@@ -1,27 +1,67 @@
 import { useParams, Link } from 'react-router-dom';
-import { useState, useEffect } from 'react'; // 1. Added these imports
+import { useState, useEffect } from 'react';
 
 function RecipeDetails() {
   const { id } = useParams();
-  const [loading, setLoading] = useState(true); // 2. Added loading state
+  const [loading, setLoading] = useState(true);
 
-  // 3. This runs once when the page loads, waits 0.5s, then stops loading
   useEffect(() => {
     setTimeout(() => setLoading(false), 500);
   }, []);
 
   const recipeList = [
-    { id: 1, title: 'Avocado Summer Salad', category: 'Healthy', image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80' },
-    { id: 2, title: 'Classic Margherita Pizza', category: 'Italian', image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80' },
-    { id: 3, title: 'Fluffy Honey Pancakes', category: 'Breakfast', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80' },
-    { id: 4, title: 'Spicy Beef Tacos', category: 'Mexican', image: 'https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=600&q=80' },
-    { id: 5, title: 'Creamy Mushroom Risotto', category: 'Italian', image: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=600&q=80' },
-    { id: 6, title: 'Grilled Lemon Chicken', category: 'Protein', image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80' }
+    { 
+      id: 1, 
+      title: 'Avocado Summer Salad', 
+      category: 'Healthy', 
+      image: '/salad.jpg',
+      ingredients: ['2 ripe avocados, diced', '1 cup cherry tomatoes, halved', '1/2 red onion, sliced', '2 tablespoons extra virgin olive oil', '1 tablespoon fresh lemon juice'],
+      instructions: ['Prep all your ingredients on a clean workspace.', 'Slice the avocados, tomatoes, and onions.', 'Toss the ingredients gently in a large serving bowl.', 'Drizzle with olive oil and lemon juice, then season with salt and pepper to taste.']
+    },
+    { 
+      id: 2, 
+      title: 'Classic Margherita Pizza', 
+      category: 'Italian', 
+      image: '/pizza.jpg',
+      ingredients: ['1 standard pizza dough', '1/2 cup authentic pizza sauce', '8 oz fresh mozzarella cheese', 'Handful of fresh basil leaves', '1 tablespoon olive oil'],
+      instructions: ['Preheat your oven to 475°F (245°C).', 'Roll out the pizza dough on a floured surface.', 'Spread the pizza sauce evenly, leaving a small border for the crust.', 'Top with sliced mozzarella and bake for 10-12 minutes. Garnish with fresh basil before serving.']
+    },
+    { 
+      id: 3, 
+      title: 'Fluffy Honey Pancakes', 
+      category: 'Breakfast', 
+      image: '/pancakes.jpg',
+      ingredients: ['1.5 cups all-purpose flour', '1 tablespoon baking powder', '1.25 cups whole milk', '1 large egg', '3 tablespoons organic honey'],
+      instructions: ['Whisk the dry ingredients together in a large bowl.', 'In a separate bowl, mix the milk, egg, and honey.', 'Combine the wet and dry ingredients, stirring until just mixed (lumps are okay).', 'Cook on a greased skillet over medium heat until bubbles form, then flip and cook until golden brown.']
+    },
+    { 
+      id: 4, 
+      title: 'Spicy Beef Tacos', 
+      category: 'Mexican', 
+      image: '/tacos.jpg',
+      ingredients: ['1 lb lean ground beef', '1 packet spicy taco seasoning', '8 hard corn taco shells', '1 cup shredded cheddar cheese', '1/2 cup diced jalapeños'],
+      instructions: ['Brown the ground beef in a skillet over medium heat and drain excess fat.', 'Stir in the taco seasoning and a splash of water, simmering until the sauce thickens.', 'Warm the taco shells in the oven for 3 minutes.', 'Assemble the tacos by layering the beef, cheese, and jalapeños. Serve immediately.']
+    },
+    { 
+      id: 5, 
+      title: 'Creamy Mushroom Risotto', 
+      category: 'Italian', 
+      image: '/risotto.jpg',
+      ingredients: ['1 cup Arborio rice', '8 oz sliced white mushrooms', '4 cups warm vegetable broth', '1/2 cup grated Parmesan cheese', '2 cloves minced garlic'],
+      instructions: ['Sauté the garlic and mushrooms in a deep pan until tender, then remove and set aside.', 'Add the Arborio rice to the pan and toast it for 2 minutes.', 'Gradually add the warm broth a half-cup at a time, stirring constantly until the liquid is absorbed.', 'Once the rice is creamy and tender, stir the mushrooms and Parmesan cheese back in.']
+    },
+    { 
+      id: 6, 
+      title: 'Grilled Lemon Chicken', 
+      category: 'Protein', 
+      image: '/chicken.jpg',
+      ingredients: ['2 boneless chicken breasts', '1/4 cup olive oil', '2 tablespoons fresh lemon juice', '2 cloves minced garlic', '1 teaspoon dried oregano'],
+      instructions: ['Whisk together the olive oil, lemon juice, garlic, and oregano to create a marinade.', 'Coat the chicken breasts in the marinade and let them rest in the refrigerator for at least 30 minutes.', 'Preheat your grill or grill pan to medium-high heat.', 'Grill the chicken for 6-8 minutes per side until fully cooked and safe to eat.']
+    }
   ];
 
   const recipe = recipeList.find(r => r.id === parseInt(id));
 
-  // 4. THIS IS THE LOADING SPINNER (Shows if loading is true)
   if (loading) {
     return (
       <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '80vh' }}>
@@ -32,7 +72,6 @@ function RecipeDetails() {
     );
   }
 
-  // 5. This shows if the ID is invalid
   if (!recipe) {
     return (
       <div className="container mt-5 text-center" style={{ minHeight: '80vh' }}>
@@ -42,7 +81,6 @@ function RecipeDetails() {
     );
   }
 
-  // 6. This is your existing UI (shows when loading is finished)
   return (
     <div className="container mt-5" style={{ minHeight: '80vh' }}>
       <Link to="/recipes" className="btn btn-outline-secondary mb-4">
@@ -66,19 +104,19 @@ function RecipeDetails() {
             <div className="col-md-6">
               <h3 className="fw-bold">Ingredients</h3>
               <ul className="list-group list-group-flush mt-3">
-                <li className="list-group-item px-0 border-0 border-bottom"><i className="bi bi-check2 text-success me-2"></i>1 Cup of Fresh Ingredients</li>
-                <li className="list-group-item px-0 border-0 border-bottom"><i className="bi bi-check2 text-success me-2"></i>2 Tablespoons of Olive Oil</li>
-                <li className="list-group-item px-0 border-0 border-bottom"><i className="bi bi-check2 text-success me-2"></i>A pinch of Salt and Pepper</li>
-                <li className="list-group-item px-0 border-0 border-bottom"><i className="bi bi-check2 text-success me-2"></i>Secret Spices</li>
+                {recipe.ingredients.map((ingredient, index) => (
+                  <li key={index} className="list-group-item px-0 border-0 border-bottom">
+                    <i className="bi bi-check2 text-success me-2"></i>{ingredient}
+                  </li>
+                ))}
               </ul>
             </div>
             <div className="col-md-6 mt-4 mt-md-0">
               <h3 className="fw-bold">Instructions</h3>
               <ol className="list-group list-group-numbered list-group-flush mt-3">
-                <li className="list-group-item px-0 border-0">Prep all your ingredients on a clean workspace.</li>
-                <li className="list-group-item px-0 border-0">Mix the dry ingredients thoroughly.</li>
-                <li className="list-group-item px-0 border-0">Combine with wet ingredients and cook on medium heat.</li>
-                <li className="list-group-item px-0 border-0">Serve hot and enjoy!</li>
+                {recipe.instructions.map((step, index) => (
+                  <li key={index} className="list-group-item px-0 border-0">{step}</li>
+                ))}
               </ol>
             </div>
           </div>

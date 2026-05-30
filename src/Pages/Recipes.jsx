@@ -6,12 +6,12 @@ function Recipes() {
   const navigate = useNavigate();
 
   const recipeList = [
-    { id: 1, title: 'Avocado Summer Salad', category: 'Healthy', image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80' },
-    { id: 2, title: 'Classic Margherita Pizza', category: 'Italian', image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80' },
-    { id: 3, title: 'Fluffy Honey Pancakes', category: 'Breakfast', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80' },
-    { id: 4, title: 'Spicy Beef Tacos', category: 'Mexican', image: 'https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=600&q=80' },
-    { id: 5, title: 'Creamy Mushroom Risotto', category: 'Italian', image: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=600&q=80' },
-    { id: 6, title: 'Grilled Lemon Chicken', category: 'Protein', image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80' }
+    { id: 1, title: 'Avocado Summer Salad', category: 'Healthy', image: '/salad.jpg' },
+    { id: 2, title: 'Classic Margherita Pizza', category: 'Italian', image: '/pizza.jpg' },
+    { id: 3, title: 'Fluffy Honey Pancakes', category: 'Breakfast', image: '/pancakes.jpg' },
+    { id: 4, title: 'Spicy Beef Tacos', category: 'Mexican', image: '/tacos.jpg' },
+    { id: 5, title: 'Creamy Mushroom Risotto', category: 'Italian', image: '/risotto.jpg' },
+    { id: 6, title: 'Grilled Lemon Chicken', category: 'Protein', image: '/chicken.jpg' }
   ];
 
   const filteredRecipes = recipeList.filter(recipe =>

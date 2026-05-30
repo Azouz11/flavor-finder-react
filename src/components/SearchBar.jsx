@@ -4,13 +4,12 @@ import { Link } from 'react-router-dom';
 function SearchBar({ recipeList }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [isOpen, setIsOpen] = useState(false);
-  const searchRef = useRef(null); // Used to detect clicks outside the component
+  const searchRef = useRef(null);
 
   const suggestions = searchTerm ? recipeList.filter(r => 
     r.title.toLowerCase().includes(searchTerm.toLowerCase())
   ) : [];
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (searchRef.current && !searchRef.current.contains(event.target)) {
@@ -58,4 +57,5 @@ function SearchBar({ recipeList }) {
     </div>
   );
 }
+
 export default SearchBar;
