@@ -1,16 +1,20 @@
-# React + Vite
+# FlavorFinder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive React-based recipe discovery application developed for CSCI390.
 
-Currently, two official plugins are available:
+## Project Description
+FlavorFinder is a web application designed to help users discover, filter, and view recipes with ease.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- **Global Search**: Search for any recipe from the navigation bar.
+- **Responsive Design**: Fully optimized for desktop and mobile devices.
+- **Error Handling**: Implemented Error Boundaries to ensure application stability.
+- **Live Filtering**: Real-time recipe filtering on the Recipes page.
 
-## React Compiler
+## Setup Instructions
+1. Clone the repository: `git clone <your-repo-link>`
+2. Install dependencies: `npm install`
+3. Start the development server: `npm run dev`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Live Demo
+[(https://flavor-finder-react-beige.vercel.app/)]
