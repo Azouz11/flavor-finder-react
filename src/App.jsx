@@ -1,8 +1,8 @@
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import Home from './pages/Home';
-import Recipes from './pages/Recipes';
-import About from './pages/About';
-import Contact from './pages/Contact';
+import Home from './Pages/Home';
+import Recipes from './Pages/Recipes';
+import About from './Pages/About';
+import Contact from './Pages/Contact';
 
 function App() {
   return (
