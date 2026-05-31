@@ -1,3 +1,8 @@
+
+<img width="2560" height="1277" alt="brave_FuXbQwyvqz" src="https://github.com/user-attachments/assets/4feff726-e9e6-4147-a103-6bd36a275482" />
+<img width="2560" height="1277" alt="brave_N5RWXG7ruc" src="https://github.com/user-attachments/assets/131a32e3-3529-48da-8e7f-3083f3714603" />
+<img width="562" height="1190" alt="brave_tjfeFR12C1" src="https://github.com/user-attachments/assets/63580fb1-f881-439b-9cf3-794a7d627ceb" />
+
 # FlavorFinder
 
 A responsive React-based recipe discovery application developed for CSCI390.
